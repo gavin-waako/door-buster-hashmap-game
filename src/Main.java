@@ -10,6 +10,8 @@ import javax.swing.*;
 public class Main {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
+
+            //
             Fortress model = new Fortress();
             Room view = new Room(model);
             KeyboardController controller = new KeyboardController(model);
