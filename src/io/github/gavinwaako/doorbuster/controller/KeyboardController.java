@@ -30,7 +30,19 @@ public class KeyboardController extends KeyAdapter {
 
     @Override
     public void keyPressed(KeyEvent e) {
-        Direction direction = keyBindings.get(e.getKeyCode());
+        int key = e.getKeyCode();
+        if (key == KeyEvent.VK_B) { // B = buy steps
+            fortress.buySteps();
+            return;
+        }
+
+        if (key == KeyEvent.VK_R) { // R = restart
+            fortress.reset();
+            return;
+        }
+
+        Direction direction = keyBindings.get(key);
+
         if (direction != null) {
             fortress.move(direction);
         }
