@@ -7,6 +7,11 @@ import io.github.gavinwaako.doorbuster.model.FortressListener;
 import io.github.gavinwaako.doorbuster.model.Chamber;
 import io.github.gavinwaako.doorbuster.model.Direction;
 import java.awt.image.BufferedImage;
+import io.github.gavinwaako.doorbuster.model.Cell;
+import io.github.gavinwaako.doorbuster.model.GameState;
+import io.github.gavinwaako.doorbuster.model.Item;
+import java.awt.geom.AffineTransform;
+import java.util.Map;
 
 import javax.swing.JPanel;
 import java.awt.*;
@@ -34,8 +39,10 @@ public class Room extends JPanel implements FortressListener {
         drawFloor(g2);
         drawGrid(g2);
         drawDoors(g2, fortress.getCurrentChamber());
+        drawItems(g2, fortress.getCurrentChamber());
         drawPlayer(g2, fortress.getPlayer());
         drawRoomLabel(g2, fortress.getCurrentChamber());
+        drawGameOver(g2);
     }
 
     //
@@ -100,10 +107,16 @@ public class Room extends JPanel implements FortressListener {
              if (img == null) {
                  g.setColor(new Color(139, 69, 19));
                  g.fillRect(r.x, r.y, r.width, r.height);
-             } else if (dir == Direction.EAST) {
-                 g.drawImage(img, r.x + r.width, r.y, -r.width, r.height, null);
-             } else {
+             } else if (dir == Direction.WEST) {
                  g.drawImage(img, r.x, r.y, r.width, r.height, null);
+             } else if (dir == Direction.EAST) {
+                 g.drawImage(img, r.x + r.width, r.y, -r.width, r.height, null);   // mirrored
+             } else {   // NORTH or SOUTH
+                 AffineTransform saved = g.getTransform();
+                 g.translate(r.x + r.width / 2.0, r.y + r.height / 2.0);
+                 g.rotate(Math.toRadians(dir == Direction.NORTH ? 90 : -90));
+                 g.drawImage(img, -r.height / 2, -r.width / 2, r.height, r.width, null);
+                 g.setTransform(saved);    // always undo the rotation
              }
          }
  }
@@ -116,6 +129,56 @@ public class Room extends JPanel implements FortressListener {
      g.setColor(Color.WHITE);
      g.drawString(chamber.getName(), 8, 18);
  }
+
+    // ---- NEW in Step 15 ----
+
+    // Draws every item in this chamber's HashMap<Cell, Item>
+    private void drawItems(Graphics2D g, Chamber chamber) {
+        int cell = GameSettings.CELL_SIZE;
+        for (Map.Entry<Cell, Item> entry : chamber.getItems().entrySet()) {
+            int px = entry.getKey().x() * cell;      // key = the cell
+            int py = entry.getKey().y() * cell;
+            BufferedImage img = assets.getImage(imageNameFor(entry.getValue()));   // value = the item
+            if (img != null) {
+                g.drawImage(img, px + 2, py + 2, cell - 4, cell - 4, null);
+            }
+        }
+    }
+
+    // Picks the image name for an item
+    private String imageNameFor(Item item) {
+        switch (item) {
+            case COIN: return GameSettings.IMG_COIN;
+            case FOOD: return GameSettings.IMG_FOOD;
+            default:   return GameSettings.IMG_HAZARD;
+        }
+    }
+
+    // Dark overlay + "YOU WIN!" or "ELIMINATED" when the game has ended
+    private void drawGameOver(Graphics2D g) {
+        GameState state = fortress.getState();
+        if (state == GameState.PLAYING) {
+            return;                                  // still playing: draw nothing
+        }
+        int size = GameSettings.WINDOW_PIXELS;
+        g.setColor(new Color(0, 0, 0, 170));         // see-through black
+        g.fillRect(0, 0, size, size);
+
+        String title = (state == GameState.WON) ? "YOU WIN!" : "ELIMINATED";
+        Color color = (state == GameState.WON) ? new Color(242, 182, 48) : new Color(240, 90, 80);
+        drawCentered(g, title, new Font("SansSerif", Font.BOLD, 44), color, size / 2 - 20);
+        drawCentered(g, fortress.getMessage(), new Font("SansSerif", Font.PLAIN, 18), Color.WHITE, size / 2 + 20);
+        drawCentered(g, "Score: " + fortress.getScore(), new Font("SansSerif", Font.BOLD, 18), Color.WHITE, size / 2 + 50);
+        drawCentered(g, "Press R to play again", new Font("SansSerif", Font.PLAIN, 14), Color.LIGHT_GRAY, size / 2 + 85);
+    }
+
+    // Draws text centred left-to-right at height y
+    private void drawCentered(Graphics2D g, String text, Font font, Color color, int y) {
+        g.setFont(font);
+        g.setColor(color);
+        int width = g.getFontMetrics().stringWidth(text);
+        g.drawString(text, (GameSettings.WINDOW_PIXELS - width) / 2, y);
+    }
 }
 
 
