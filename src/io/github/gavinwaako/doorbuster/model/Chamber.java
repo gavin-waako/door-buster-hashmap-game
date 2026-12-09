@@ -60,6 +60,6 @@ public class Chamber {
 
     @Override
     public String toString() {
-        return name + " exits=" + exits;
+        return name + " exits=" + exits + " items=" + items.size();
     }
 }
