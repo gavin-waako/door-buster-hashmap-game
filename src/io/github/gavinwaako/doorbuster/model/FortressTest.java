@@ -3,16 +3,13 @@ package io.github.gavinwaako.doorbuster.model;
 public class FortressTest {
     public static void main(String[] args) {
         Fortress m = new Fortress();
-        for (int i = 0; i < 20; i++) m.move(Direction.WEST);
-        System.out.println(m.getPlayer().getX() + "," + m.getPlayer().getY());
+        System.out.println("Start: " + m.getPlayer().getStepsLeft()); // 85
 
-         for (int i = 0; i < 20; i++) m.move(Direction.NORTH);
-         System.out.println(m.getPlayer().getX() + "," + m.getPlayer().getY());
+        m.move(Direction.WEST);
+        m.move(Direction.WEST);
+        System.out.println("After 2 steps: " + m.getPlayer().getStepsLeft()); // 83
 
-         for (int i = 0; i < 20; i++) m.move(Direction.EAST);
-         System.out.println(m.getPlayer().getX() + "," + m.getPlayer().getY());
-
-         for (int i = 0; i < 20; i++) m.move(Direction.SOUTH);
-         System.out.println(m.getPlayer().getX() + "," + m.getPlayer().getY());
+        for (int i = 0; i < 4; i++) m.move(Direction.NORTH); // reach the top wall
+        int before = m.getPlayer().getStepsLeft();
     }
 }
