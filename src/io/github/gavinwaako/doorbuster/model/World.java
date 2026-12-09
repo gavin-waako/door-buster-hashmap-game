@@ -1,7 +1,9 @@
 package io.github.gavinwaako.doorbuster.model;
 
+import java.util.ArrayDeque;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Queue;
 
 public class World {
     private final Map<String, Chamber> chambers = new HashMap<>();
@@ -33,5 +35,32 @@ public class World {
 
     public Chamber getCurrentChamber() {
         return currentChamber;
+    }
+
+    // Using BFS
+    // Return how many doors remaining to the furthest chamber
+    public int furthestDistanceFrom(String startName) {
+
+        //
+        Map<String, Integer> distance = new HashMap<>(); // chamber -> doors from start (also "visited")
+
+        //
+        Queue<String> queue = new ArrayDeque<>();
+        distance.put(startName, 0);
+        queue.add(startName);
+        int furthest = 0;
+        while (!queue.isEmpty()) {
+            String current = queue.remove();
+            int d = distance.get(current);
+            furthest = Math.max(furthest, d);
+
+            for (String neighbor : getChamber(current).getNeighborNames()) {
+                if (!distance.containsKey(neighbor)) { // not visited yet
+                    distance.put(neighbor, d + 1);
+                    queue.add(neighbor);
+                }
+            }
+        }
+        return furthest;
     }
 }

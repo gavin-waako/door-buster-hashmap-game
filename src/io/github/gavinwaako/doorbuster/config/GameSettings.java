@@ -12,13 +12,13 @@ public class GameSettings {
     // GAME RULES
     // Defines cells where door begins and ends
     public static final int DOOR_START = 4;
-    public static final int DOOR_SPAN = 2;
+    public static final int DOOR_SPAN = 1;
     public static final int START_HEALTH = 3;
     public static final int MAX_HEALTH = 5;
     public static final int FOOD_HEAL = 1; // health gained per food
     public static final int HAZARD_DAMAGE = 1; // health lost per fire
     public static final int WIN_COINS = 7; // coins needed to win
-    public static final int STEP_PRICE_COINS = 2; // 2 coins ...
+    public static final int STEP_PRICE_COINS = 2; // cost for single step in coins ...
     public static final int STEPS_PER_PURCHASE = 3; // ... buy 3 steps
     public static final int BASE_STEPS = 40; // budget = BASE_STEPS
     public static final int STEPS_PER_CHAMBER = 15; // + 15 x (doors to the furthest chamber)
