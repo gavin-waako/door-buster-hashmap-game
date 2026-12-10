@@ -2,11 +2,13 @@ package io.github.gavinwaako.doorbuster.view;
 
 import javax.swing.*;
 
+import java.awt.*;
+
 import static io.github.gavinwaako.doorbuster.config.GameSettings.WINDOW_TITLE;
 
 // The window that receives and holds the view
 public class GameWindow extends JFrame {
-    public GameWindow(Room view) {
+    public GameWindow(Room view, Hud hud) {
 
         // Sets window title
         setTitle(WINDOW_TITLE);
@@ -18,9 +20,8 @@ public class GameWindow extends JFrame {
         setResizable(false);
 
         //
-        add(view);
-
-        //
+        add(view, BorderLayout.CENTER);
+        add(hud, BorderLayout.SOUTH);
         pack();
 
         // Centers the window on screen

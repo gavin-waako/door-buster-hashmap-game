@@ -2,7 +2,10 @@ import io.github.gavinwaako.doorbuster.controller.KeyboardController;
 import io.github.gavinwaako.doorbuster.model.Fortress;
 import io.github.gavinwaako.doorbuster.model.FortressListener;
 import io.github.gavinwaako.doorbuster.view.GameWindow;
+import io.github.gavinwaako.doorbuster.view.Hud;
 import io.github.gavinwaako.doorbuster.view.Room;
+import io.github.gavinwaako.doorbuster.model.Player;
+import java.awt.image.BufferedImage;
 
 import javax.swing.*;
 
@@ -11,14 +14,15 @@ public class Main {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
 
-            //
             Fortress model = new Fortress();
             Room view = new Room(model);
+            Hud hud = new Hud(model);
             KeyboardController controller = new KeyboardController(model);
 
-            model.addListener((FortressListener) view);            // M -> V  (observer)
-            view.addKeyListener(controller);    // keyboard -> C
-            new GameWindow(view);
+            model.addListener(view);               // M -> V
+            model.addListener(hud);                // M -> V (second view)
+            view.addKeyListener(controller);       // keyboard -> C
+            new GameWindow(view, hud);
         });
     }
 }
