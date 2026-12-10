@@ -3,6 +3,10 @@
 A simple 2D multiplayer adventure set inside a large fortress made of connected rooms.
 Advance through the chambers, collect items to stay alive, and survive the hazards.
 
+<p align="center">
+  <img src="docs/door-buster-win.gif" alt="Door Buster gameplay" width="400">
+</p>
+
 ## How to play
 
 - You start in an initial room. Each room has exit doors leading to adjacent rooms.
