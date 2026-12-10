@@ -41,6 +41,7 @@ public class Room extends JPanel implements FortressListener {
         drawDoors(g2, fortress.getCurrentChamber());
         drawItems(g2, fortress.getCurrentChamber());
         drawPlayer(g2, fortress.getPlayer());
+        drawGhost(g2);
         drawRoomLabel(g2, fortress.getCurrentChamber());
         drawGameOver(g2);
     }
@@ -161,15 +162,47 @@ public class Room extends JPanel implements FortressListener {
             return;                                  // still playing: draw nothing
         }
         int size = GameSettings.WINDOW_PIXELS;
-        g.setColor(new Color(0, 0, 0, 170));         // see-through black
+        String title;
+        Color color;
+        Color overlay = new Color(0, 0, 0, 170); // see-through black
+
+        if (state == GameState.WON) {
+            title = "YOU WIN!";
+            color = new Color(242, 182, 48);
+        } else if (state == GameState.FROZEN) {
+            title = "FROZEN!";
+            color = new Color(160, 220, 255);
+            overlay = new Color(20, 60, 110, 180); // icy blue
+        } else {
+            title = "ELIMINATED";
+            color = new Color(240, 90, 80);
+        }
+        g.setColor(overlay);
         g.fillRect(0, 0, size, size);
 
-        String title = (state == GameState.WON) ? "YOU WIN!" : "ELIMINATED";
-        Color color = (state == GameState.WON) ? new Color(242, 182, 48) : new Color(240, 90, 80);
         drawCentered(g, title, new Font("SansSerif", Font.BOLD, 44), color, size / 2 - 20);
         drawCentered(g, fortress.getMessage(), new Font("SansSerif", Font.PLAIN, 18), Color.WHITE, size / 2 + 20);
         drawCentered(g, "Score: " + fortress.getScore(), new Font("SansSerif", Font.BOLD, 18), Color.WHITE, size / 2 + 50);
         drawCentered(g, "Press R to play again", new Font("SansSerif", Font.PLAIN, 14), Color.LIGHT_GRAY, size / 2 + 85);
+    }
+
+    // Draws the ghost (slightly see-through) if this room has one
+    private void drawGhost(Graphics2D g) {
+        Cell ghost = fortress.getGhostCell();
+        if (ghost == null) return;
+        int cell = GameSettings.CELL_SIZE;
+        int px = ghost.x() * cell;
+        int py = ghost.y() * cell;
+        BufferedImage img = assets.getImage(GameSettings.IMG_GHOST);
+        Composite saved = g.getComposite();
+        g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.85f));
+        if (img != null) {
+            g.drawImage(img, px, py, cell, cell, null);
+        } else {
+            g.setColor(new Color(220, 235, 255));
+            g.fillOval(px + 4, py + 4, cell - 8, cell - 8);
+        }
+        g.setComposite(saved); // back to fully solid
     }
 
     // Draws text centred left-to-right at height y

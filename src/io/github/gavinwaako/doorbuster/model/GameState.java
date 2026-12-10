@@ -6,5 +6,6 @@ package io.github.gavinwaako.doorbuster.model;
 public enum GameState {
     PLAYING,
     WON,
-    ELIMINATED
+    ELIMINATED,
+    FROZEN // Attacked/caught by the ghost
 }

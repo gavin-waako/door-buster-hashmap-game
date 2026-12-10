@@ -1,4 +1,5 @@
 import io.github.gavinwaako.doorbuster.controller.KeyboardController;
+import io.github.gavinwaako.doorbuster.controller.GameClock;
 import io.github.gavinwaako.doorbuster.model.Fortress;
 import io.github.gavinwaako.doorbuster.model.FortressListener;
 import io.github.gavinwaako.doorbuster.view.GameWindow;
@@ -23,6 +24,7 @@ public class Main {
             model.addListener(hud);                // M -> V (second view)
             view.addKeyListener(controller);       // keyboard -> C
             new GameWindow(view, hud);
+            new GameClock(model).start();
         });
     }
 }

@@ -22,12 +22,18 @@ public class GameSettings {
     public static final int STEPS_PER_CHAMBER = 15; // + 15 x (doors to the furthest chamber)
     public static final int HUD_HEIGHT = 64; // status bar under the room
 
+    // Moving hazards
+    public static final int GHOST_STEP_MS = 1200; // ghost moves 1 cell every 1.2 s
+    public static final int FIRE_SPREAD_MS = 6000; // fire spreads 1 cell every 6 s
+    public static final int MAX_FIRES_PER_ROOM = 12; // fire stops growing at 12 cells
+
     // Game images
     public static final String IMG_PLAYER = "player";
     public static final String IMG_DOOR = "door";
     public static final String IMG_COIN = "coin";
     public static final String IMG_FOOD = "food";
     public static final String IMG_HAZARD = "hazard";
+    public static final String IMG_GHOST = "hazard_ghost";
 
     // Constructor
     private GameSettings() { }
