@@ -20,6 +20,11 @@ public class Fortress {
     private String message;
 
     private final List<FortressListener> listeners = new ArrayList<>();
+
+    // The last thing that happened, for sound effects
+    private GameEvent lastEvent = GameEvent.NONE;
+    private int eventCount = 0;
+
     // Moving hazards
     private Map<String, Cell> ghosts; // chamber name refers to where its ghost is
     private final Random random = new Random(); // picks where fire spreads
@@ -75,16 +80,19 @@ public class Fortress {
                 player.addCoin();
                 chamber.removeItem(here);
                 message = "+1 coin";
+                announce(GameEvent.COIN);
                 break;
             case FOOD:
                 player.heal(GameSettings.FOOD_HEAL);
                 player.addFood();
                 chamber.removeItem(here);
                 message = "Yum! +" + GameSettings.FOOD_HEAL + " health";
+                announce(GameEvent.FOOD);
                 break;
             case HAZARD:
                 player.damage(GameSettings.HAZARD_DAMAGE); // fire stays
                 message = "Ouch! -" + GameSettings.HAZARD_DAMAGE + " health";
+                announce(GameEvent.BURN);
                 break;
         }
     }
@@ -94,18 +102,19 @@ public class Fortress {
         if (player.getCoins() >= GameSettings.WIN_COINS) {
             state = GameState.WON;
             message = "You escaped with the gold!";
+            announce(GameEvent.WIN);
         } else if (player.getHealth() <= 0) {
             state = GameState.ELIMINATED;
             message = "Out of health";
+            announce(GameEvent.ELIMINATED);
         } else if (player.getStepsLeft() <= 0) {
             state = GameState.ELIMINATED;
             message = "Out of steps";
-        } else if (player.getStepsLeft() <= 0) {
-        state = GameState.ELIMINATED;
-        message = "Out of steps";
+            announce(GameEvent.ELIMINATED);
         } else if (isTouchingGhost()) {
         state = GameState.FROZEN;
         message = "The ghost froze you!";
+        announce(GameEvent.FROZEN);
         }
     }
 
@@ -117,6 +126,7 @@ public class Fortress {
         if (player.spendCoins(GameSettings.STEP_PRICE_COINS)) {
             player.addSteps(GameSettings.STEPS_PER_PURCHASE);
             message = "Bought " + GameSettings.STEPS_PER_PURCHASE + " steps";
+            announce(GameEvent.BUY);
         } else {
             message = "Need " + GameSettings.STEP_PRICE_COINS + " coins to buy steps";
         }
@@ -128,6 +138,14 @@ public class Fortress {
     }
 
     public GameState getState() { return state; }
+
+    // Records an event so listeners (the sound effects) can react to it
+    private void announce(GameEvent event) {
+        lastEvent = event;
+        eventCount++;
+    }
+    public GameEvent getLastEvent() { return lastEvent; }
+    public int getEventCount() { return eventCount; }
 
     public String getMessage() { return message; }
 
@@ -224,6 +242,7 @@ public class Fortress {
         Cell target = options.get(random.nextInt(options.size()));
         chamber.placeItem(target.x(), target.y(), Item.HAZARD);
         message = "The fire is spreading!";
+        announce(GameEvent.FIRE_SPREAD);
         notifyListeners();
     }
 
