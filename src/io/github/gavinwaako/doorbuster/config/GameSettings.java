@@ -26,6 +26,7 @@ public class GameSettings {
     public static final int GHOST_STEP_MS = 1200; // ghost moves 1 cell every 1.2 s
     public static final int FIRE_SPREAD_MS = 6000; // fire spreads 1 cell every 6 s
     public static final int MAX_FIRES_PER_ROOM = 12; // fire stops growing at 12 cells
+    public static final int GHOST_NEAR_CELLS = 3; // ghost wails when this close to you
 
     // Game images
     public static final String IMG_PLAYER = "player";

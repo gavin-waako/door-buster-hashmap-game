@@ -11,5 +11,6 @@ public enum GameEvent {
     BUY, // bought steps with B
     WIN, // collected enough coins
     ELIMINATED, // out of health or steps
-    FROZEN // caught by the ghost
+    FROZEN, // caught by the ghost
+    GHOST // entered a haunted room, or the ghost is close
 }

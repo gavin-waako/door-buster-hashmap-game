@@ -55,6 +55,9 @@ public class Fortress {
             if (current.hasExit(direction) && isStandingInDoorway(direction)) {
                 world.setCurrentRoom(current.getExit(direction));
                 placePlayerAtEntrance(direction);
+                if (getGhostCell() != null) {
+                    announce(GameEvent.GHOST); // you walked into a haunted room
+                }
                 moved = true;
             }
         }
@@ -277,7 +280,12 @@ public class Fortress {
         Cell target = new Cell(player.getX(), player.getY());
         Cell next = nextStepToward(world.getCurrentChamber(), ghost, target);
         ghosts.put(room, next); // the ghost moves 1 cell
-        updateState(); // did it reach you?
+        updateState();
+
+        if (state == GameState.PLAYING && isGhostNear(next)) {
+            announce(GameEvent.GHOST); // the ghost is close behind you
+        }
+
         notifyListeners();
     }
 
@@ -312,6 +320,13 @@ public class Fortress {
             step = cameFrom.get(step);
         }
         return step;
+    }
+
+    // True when the ghost is within GHOST_NEAR_CELLS steps of the player
+    private boolean isGhostNear(Cell ghost) {
+        int dx = Math.abs(ghost.x() - player.getX());
+        int dy = Math.abs(ghost.y() - player.getY());
+        return dx + dy <= GameSettings.GHOST_NEAR_CELLS; // steps apart, not diagonal
     }
 
     private boolean isTouchingGhost() {

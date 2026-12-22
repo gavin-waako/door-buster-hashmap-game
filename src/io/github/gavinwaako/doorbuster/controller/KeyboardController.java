@@ -2,6 +2,7 @@ package io.github.gavinwaako.doorbuster.controller;
 
 import io.github.gavinwaako.doorbuster.model.Direction;
 import io.github.gavinwaako.doorbuster.model.Fortress;
+import io.github.gavinwaako.doorbuster.view.SoundEffects;
 
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
@@ -11,9 +12,11 @@ import java.util.Map;
 public class KeyboardController extends KeyAdapter {
     private final Map<Integer, Direction> keyBindings = new HashMap<>();
     private final Fortress fortress;
+    private final SoundEffects sounds;
 
-    public KeyboardController(Fortress fortress) {
+    public KeyboardController(Fortress fortress, SoundEffects sounds) {
         this.fortress = fortress;
+        this.sounds = sounds;
         bind(KeyEvent.VK_UP, Direction.NORTH);
         bind(KeyEvent.VK_DOWN,  Direction.SOUTH);
         bind(KeyEvent.VK_LEFT,  Direction.WEST);
@@ -38,6 +41,11 @@ public class KeyboardController extends KeyAdapter {
 
         if (key == KeyEvent.VK_R) { // R = restart
             fortress.reset();
+            return;
+        }
+
+        if (key == KeyEvent.VK_M) { // M = mute / unmute
+            sounds.toggleMute();
             return;
         }
 

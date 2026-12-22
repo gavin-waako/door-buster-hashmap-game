@@ -7,6 +7,7 @@ import io.github.gavinwaako.doorbuster.view.Hud;
 import io.github.gavinwaako.doorbuster.view.IntroView;
 import io.github.gavinwaako.doorbuster.view.MenuView;
 import io.github.gavinwaako.doorbuster.view.Room;
+import io.github.gavinwaako.doorbuster.view.SoundEffects;
 import javax.swing.*;
 
 // Build and runs the game
@@ -16,9 +17,11 @@ public class Main {
             Fortress model = new Fortress();
             Room view = new Room(model);
             Hud hud = new Hud(model);
-            KeyboardController controller = new KeyboardController(model);
+            SoundEffects sounds = new SoundEffects(model);
+            KeyboardController controller = new KeyboardController(model, sounds);
             model.addListener(view); // M -> V
             model.addListener(hud); // M -> V (second view)
+            model.addListener(sounds); // M -> V (third view: the speakers)
             view.addKeyListener(controller); // keyboard -> C
             IntroView intro = new IntroView();
             MenuView menu = new MenuView();
