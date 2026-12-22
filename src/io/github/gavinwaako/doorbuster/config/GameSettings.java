@@ -35,6 +35,15 @@ public class GameSettings {
     public static final String IMG_HAZARD = "hazard";
     public static final String IMG_GHOST = "hazard_ghost";
 
+    // Intro, menu and screens
+    public static final String INTRO_GIF = "/images/intro.gif";
+    public static final int INTRO_MILLIS = 6000; // the intro GIF is 6 s long
+    public static final String SCREEN_INTRO = "intro";
+    public static final String SCREEN_MENU = "menu";
+    public static final String SCREEN_GAME = "game";
+    // Sound effects folder
+    public static final String SOUND_FOLDER = "/sounds/";
+
     // Constructor
     private GameSettings() { }
 
